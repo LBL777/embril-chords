@@ -1,0 +1,59 @@
+name: Build Mac plugin
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "10.13"
+      CFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+      CXXFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+      LDFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build AU + VST3 (Intel + Apple Silicon, macOS 10.13+)
+        run: make -C plugins/EmbrilChords -j3 au vst3
+
+      - name: Sign (ad-hoc) and verify
+        run: |
+          codesign --force --deep --sign - bin/EmbrilChords.component
+          codesign --force --deep --sign - bin/EmbrilChords.vst3
+          lipo -info bin/EmbrilChords.component/Contents/MacOS/EmbrilChords
+          lipo -info bin/EmbrilChords.vst3/Contents/MacOS/EmbrilChords
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R bin/EmbrilChords.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          sleep 2
+          auval -v aumu EmCh Embr | tee auval.txt | tail -25
+          grep -q "AU VALIDATION SUCCEEDED" auval.txt
+
+      - name: Package
+        run: |
+          mkdir -p dist/EmbrilChords-Mac
+          cp -R bin/EmbrilChords.component bin/EmbrilChords.vst3 dist/EmbrilChords-Mac/
+          cp mac-install/install.sh mac-install/README.txt dist/EmbrilChords-Mac/
+          cd dist && ditto -c -k --sequesterRsrc --keepParent EmbrilChords-Mac EmbrilChords-Mac.zip
+
+      - name: Publish as a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "mac-build-${{ github.run_number }}" dist/EmbrilChords-Mac.zip --title "Embril Chords for Mac (build ${{ github.run_number }})" --notes "Download EmbrilChords-Mac.zip, unzip, and follow README.txt."
+
+      - name: Save the build to the 'builds' branch
+        run: |
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          cp dist/EmbrilChords-Mac.zip /tmp/ && cp auval.txt /tmp/
+          git checkout --orphan builds
+          git rm -rq --cached . && git clean -fdq -e dist
+          cp /tmp/EmbrilChords-Mac.zip /tmp/auval.txt .
+          git add EmbrilChords-Mac.zip auval.txt
+          git commit -qm "Mac build ${{ github.run_number }}"
+          git push -f origin builds
