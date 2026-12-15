@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build AU + VST3 (Intel + Apple Silicon, macOS 10.13+)
-        run: make -C plugins/EmbrilChords -j3 au vst3
+        run: make -C plugins/EmbrilChords -j4 au vst3 NOOPT=true
 
       - name: Sign (ad-hoc) and verify
         run: |
