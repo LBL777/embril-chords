@@ -1,0 +1,480 @@
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aumu' - 'Em88' - 'Embr'
+--------------------------------------------------
+Manufacturer String: Embril
+AudioUnit Name: Embril 808 Lab
+Component Version: 1.0.0 (0x10000)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+Time to open AudioUnit:         13.435 ms
+WARM:
+Time to open AudioUnit:         0.122  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        0.008 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+[dpf] TODO GetPropertyInfo(30:1e:kAudioUnitProperty_ElementName, 2:kAudioUnitScope_Output, 0, ...)
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+WARNING: Recommended Property is not supported
+
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  CocoaAUView_aumu_Em88_Embr
+    PASS
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 49 Global Scope Parameters:
+Parameter ID:0
+Name: Wave
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 1.000000, Maximum = 7.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 0, ...)
+  -parameter PASS
+
+Parameter ID:1
+Name: Shape
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 15.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:2
+Name: Octave
+Parameter Type: Indexed
+Values: Minimum = -3.000000, Default = 0.000000, Maximum = 2.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 2, ...)
+  -parameter PASS
+
+Parameter ID:3
+Name: Tune
+Parameter Type: Indexed
+Values: Minimum = -12.000000, Default = 0.000000, Maximum = 12.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 3, ...)
+  -parameter PASS
+
+Parameter ID:4
+Name: Fine
+Parameter Type: Generic
+Values: Minimum = -50.000000, Default = 0.000000, Maximum = 50.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:5
+Name: Sub
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:6
+Name: Sub Octave
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 1.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 6, ...)
+  -parameter PASS
+
+Parameter ID:7
+Name: Punch
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 14.000000, Maximum = 48.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:8
+Name: Punch Time
+Parameter Type: Generic
+Values: Minimum = 3.000000, Default = 28.000000, Maximum = 300.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:9
+Name: Punch Curve
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 50.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:10
+Name: Tail Bend
+Parameter Type: Generic
+Values: Minimum = -12.000000, Default = -0.600000, Maximum = 12.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:11
+Name: Tail Time
+Parameter Type: Generic
+Values: Minimum = 100.000000, Default = 1500.000000, Maximum = 8000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:12
+Name: Click
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 2.000000, Maximum = 5.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 12, ...)
+  -parameter PASS
+
+Parameter ID:13
+Name: Click Level
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 35.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:14
+Name: Click Tone
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 50.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:15
+Name: Attack
+Parameter Type: Generic
+Values: Minimum = 0.100000, Default = 1.000000, Maximum = 200.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:16
+Name: Hold
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 60.000000, Maximum = 1000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:17
+Name: Decay
+Parameter Type: Generic
+Values: Minimum = 30.000000, Default = 1800.000000, Maximum = 12000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:18
+Name: Sustain
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:19
+Name: Release
+Parameter Type: Generic
+Values: Minimum = 5.000000, Default = 120.000000, Maximum = 4000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:20
+Name: Velocity
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 40.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:21
+Name: Glide Mode
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 3.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 21, ...)
+  -parameter PASS
+
+Parameter ID:22
+Name: Glide Time
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 90.000000, Maximum = 2000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:23
+Name: Glide Curve
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 60.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:24
+Name: Bend Range
+Parameter Type: Indexed
+Values: Minimum = 1.000000, Default = 12.000000, Maximum = 24.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 24, ...)
+  -parameter PASS
+
+Parameter ID:25
+Name: Cutoff
+Parameter Type: Generic
+Values: Minimum = 40.000000, Default = 20000.000000, Maximum = 20000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:26
+Name: Resonance
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:27
+Name: Filter Env
+Parameter Type: Generic
+Values: Minimum = -100.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:28
+Name: Filter Decay
+Parameter Type: Generic
+Values: Minimum = 10.000000, Default = 300.000000, Maximum = 4000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:29
+Name: Drive Type
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 10.000000
+Flags: High Resolution, Readable, Writable 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 29, ...)
+  -parameter PASS
+
+Parameter ID:30
+Name: Drive
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 30.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:31
+Name: Drive Mix
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 100.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:32
+Name: Drive Tone
+Parameter Type: Generic
+Values: Minimum = 400.000000, Default = 9000.000000, Maximum = 20000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:33
+Name: Bias
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 10.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:34
+Name: Keep Sub Clean
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 90.000000, Maximum = 250.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:35
+Name: Low Cut
+Parameter Type: Generic
+Values: Minimum = 10.000000, Default = 25.000000, Maximum = 80.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:36
+Name: EQ Low
+Parameter Type: Generic
+Values: Minimum = -12.000000, Default = 0.000000, Maximum = 12.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:37
+Name: EQ Mid
+Parameter Type: Generic
+Values: Minimum = -12.000000, Default = 0.000000, Maximum = 12.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:38
+Name: EQ Mid Freq
+Parameter Type: Generic
+Values: Minimum = 150.000000, Default = 600.000000, Maximum = 3000.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:39
+Name: EQ High
+Parameter Type: Generic
+Values: Minimum = -12.000000, Default = 0.000000, Maximum = 12.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:40
+Name: Compress
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 20.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:41
+Name: Width
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:42
+Name: Reverb
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:43
+Name: Reverb Size
+Parameter Type: Generic
+Values: Minimum = 0.000000, Default = 40.000000, Maximum = 100.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:44
+Name: Clipper
+Parameter Type: Boolean
+Values: Minimum = 0.000000, Default = 1.000000, Maximum = 1.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:45
+Name: Volume
+Parameter Type: Generic
+Values: Minimum = -36.000000, Default = -6.000000, Maximum = 6.000000
+Flags: High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:46
+Name: Out Pitch
+Parameter Type: Generic
+Values: Minimum = -1.000000, Default = -1.000000, Maximum = 140.000000
+Flags: High Resolution, Metered Readable, 
+  -parameter PASS
+
+Parameter ID:47
+Name: Out Level
+Parameter Type: Generic
+Values: Minimum = -90.000000, Default = -90.000000, Maximum = 6.000000
+Flags: High Resolution, Metered Readable, 
+  -parameter PASS
+
+Parameter ID:48
+Name: Out Gate
+Parameter Type: Indexed
+Values: Minimum = 0.000000, Default = 0.000000, Maximum = 1.000000
+Flags: High Resolution, Metered Readable, 
+[dpf] TODO GetPropertyInfo(16:10:kAudioUnitProperty_ParameterValueStrings, 0:kAudioUnitScope_Global, 48, ...)
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [0, 2]  
+
+No Input, Output Chans:
+0-1   0-2   0-4   0-5   0-6   0-7   0-8
+      X                                   
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+[dpf] TODO GetPropertyInfo(3700:e74:[unknown], 0:kAudioUnitScope_Global, 0, ...)
+
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Test MIDI
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------
