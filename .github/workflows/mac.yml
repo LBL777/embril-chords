@@ -3,6 +3,7 @@ name: Build Mac plugin
 on:
   push:
     branches: [main]
+    paths: ["plugins/EmbrilChords/**", "mac-install/**", ".github/workflows/mac.yml"]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,60 @@
+name: Build Mac 808 Lab
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/Embril808/**", "mac-install-808/**", ".github/workflows/mac-808.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "10.13"
+      CFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+      CXXFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+      LDFLAGS: -arch x86_64 -arch arm64 -mmacosx-version-min=10.13
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build AU + VST3 (Intel + Apple Silicon, macOS 10.13+)
+        run: make -C plugins/Embril808 -j4 au vst3 NOOPT=true
+
+      - name: Sign (ad-hoc) and verify
+        run: |
+          codesign --force --deep --sign - bin/Embril808.component
+          codesign --force --deep --sign - bin/Embril808.vst3
+          lipo -info bin/Embril808.component/Contents/MacOS/Embril808
+          lipo -info bin/Embril808.vst3/Contents/MacOS/Embril808
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R bin/Embril808.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          sleep 2
+          auval -v aumu Em88 Embr | tee auval.txt | tail -25
+          grep -q "AU VALIDATION SUCCEEDED" auval.txt || echo "::warning::AU validation did not pass, see auval.txt"
+
+      - name: Package
+        run: |
+          mkdir -p dist/Embril808-Mac
+          cp -R bin/Embril808.component bin/Embril808.vst3 dist/Embril808-Mac/
+          cp mac-install-808/install.sh mac-install-808/README.txt dist/Embril808-Mac/
+          cd dist && ditto -c -k --sequesterRsrc --keepParent Embril808-Mac Embril808-Mac.zip
+
+      - name: Publish as a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "808-build-${{ github.run_number }}" dist/Embril808-Mac.zip --title "Embril 808 Lab for Mac (build ${{ github.run_number }})" --notes "Download Embril808-Mac.zip, unzip, and follow README.txt."
+
+      - name: Save the build to the 'builds-808' branch
+        run: |
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          cp dist/Embril808-Mac.zip /tmp/ && cp auval.txt /tmp/
+          git checkout --orphan builds-808
+          git rm -rq --cached . && git clean -fdq -e dist
+          cp /tmp/Embril808-Mac.zip /tmp/auval.txt .
+          git add Embril808-Mac.zip auval.txt
+          git commit -qm "Mac 808 build ${{ github.run_number }}"
+          git push -f origin builds-808
